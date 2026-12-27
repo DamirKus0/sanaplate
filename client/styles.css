@@ -148,7 +148,7 @@ dialog::backdrop { background: #0009; backdrop-filter: blur(5px); }
 #picker { width: min(990px, 96%); }
 .workspace { display: grid; grid-template-columns: 1.28fr 1fr; gap: 28px; }
 .catalog, #portion-form, fieldset { min-width: 0; }
-dialog input:not([type=radio]) {
+dialog input:not([type=radio]), dialog select {
   display: block;
   width: 100%;
   min-width: 0;
@@ -200,8 +200,42 @@ dd { font-size: 20px; font-weight: 650; overflow-wrap: anywhere; }
 .primary { width: 100%; margin-top: 24px; min-height: 50px; border-radius: 16px; }
 .primary:hover { background: #d9d9dc; }
 .primary:disabled { background: #37373c; color: #99999f; }
+#goals { width: min(464px, 94%); }
+.goal-mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg);
+  border-radius: 15px;
+  margin-bottom: 18px;
+}
+.goal-mode button { padding: 10px 0; border-radius: 11px; font-size: 15px; color: var(--muted); }
+.goal-mode button[aria-pressed=true] { color: var(--text); background: var(--card); }
 #goal-form label { display: grid; align-items: center; grid-template-columns: 1fr 112px; margin-top: 12px; }
 #goal-form input { text-align: right; }
+.measurements, .profile {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.profile { grid-template-columns: 1fr 1.35fr; }
+#estimate-form label { font-size: 14px; font-weight: 600; min-width: 0; }
+#estimate-form :is(input, select) { margin-top: 6px; padding-inline: 10px; color: var(--text); }
+#estimate-form select { cursor: pointer; }
+#activity-hint { margin-top: 8px; font-size: 13px; }
+#estimate-form .nutrition { margin-top: 16px; }
+#estimate-form details { margin-top: 16px; font-size: 14px; color: var(--muted); }
+#estimate-form summary { cursor: pointer; color: var(--text); }
+#estimate-form details p { margin-top: 10px; }
+#estimate-form a { color: #ffb398; }
+#estimate-form .primary { margin-top: 18px; }
+@media (max-width: 380px) {
+  #estimate-form label { font-size: 12px; }
+  #estimate-form :is(input, select) { padding-inline: 5px; }
+  .profile { grid-template-columns: 1fr; }
+}
 #help ol { padding-left: 20px; }
 #help li + li { margin-top: 10px; }
 @media (min-width: 841px) and (max-height: 960px) {

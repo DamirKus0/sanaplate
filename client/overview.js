@@ -1,5 +1,6 @@
 import { nutrients, openPicker, request } from './search.js';
 import { renderPlate } from './plate.js';
+import { setupCalculator } from './goals.js';
 
 const date = document.querySelector('#diary-date');
 const dayStatus = document.querySelector('#day-status');
@@ -86,12 +87,19 @@ document.querySelector('#open-goals').addEventListener('click', () => {
   goalDialog.showModal();
 });
 
-goalForm.addEventListener('submit', event => {
-  event.preventDefault();
-  for (const key of nutrients) goals[key] = goalForm.elements[key].valueAsNumber;
+function applyGoals(values) {
+  Object.assign(goals, values);
   saveSetting('sanaplate.goals', goals);
   renderSummary();
   goalDialog.close();
+}
+
+setupCalculator(applyGoals);
+goalForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const manual = {};
+  for (const key of nutrients) manual[key] = goalForm.elements[key].valueAsNumber;
+  applyGoals(manual);
 });
 
 function totals(items) {
