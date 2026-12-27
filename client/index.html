@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SanaPlate — Дневник питания</title>
+  <link rel="icon" href="./logo.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./search.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand"><img src="./logo.svg" alt="" width="38" height="38">SanaPlate</div>
+      <button class="help" type="button" id="open-help">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.83q-1 .4-1 1.67M12 16.5h.01"/></svg>
+        Как это работает
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="heading">
+      <h1>Дневник питания</h1>
+      <label class="date">Дата
+        <input id="diary-date" name="date" type="date" form="portion-form" required>
+      </label>
+    </div>
+
+    <div class="workspace">
+      <section class="panel catalog" aria-labelledby="catalog-title">
+        <div class="row">
+          <h2 id="catalog-title">Продукты <span id="food-count"></span></h2>
+          <span class="muted">КБЖУ на 100 г</span>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="search" aria-label="Поиск продуктов" placeholder="Найти продукт" autocomplete="off">
+        </label>
+        <div class="columns labels" aria-hidden="true">
+          <span>Продукт</span><span>Ккал</span><span>Б, г</span><span>Ж, г</span><span>У, г</span>
+        </div>
+        <div id="foods" role="group" aria-label="Выберите продукт"></div>
+        <div class="notice" id="catalog-notice" role="status"></div>
+        <button type="button" id="retry" hidden>Повторить поиск</button>
+      </section>
+
+      <section class="panel portion" aria-labelledby="portion-title">
+        <h2 id="portion-title">Порция</h2>
+        <form id="portion-form">
+          <div class="selection empty" id="selection" aria-live="polite">Выберите продукт из списка</div>
+          <label class="field">Вес порции
+            <span class="weight">
+              <input type="number" name="grams" id="grams" required min="0" step="any" value="100" inputmode="decimal" aria-label="Вес порции в граммах">
+              <span>г</span>
+            </span>
+          </label>
+
+          <fieldset>
+            <legend>Приём пищи</legend>
+            <div class="meals">
+              <label><input type="radio" name="meal" value="breakfast" checked>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M5 21h14M7 17a5 5 0 0 1 10 0M12 9V2m-3 3 3-3 3 3M4 9l2 2m14-2-2 2"/></svg>
+                Завтрак
+              </label>
+              <label><input type="radio" name="meal" value="lunch">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                Обед
+              </label>
+              <label><input type="radio" name="meal" value="dinner">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+                Ужин
+              </label>
+              <label><input type="radio" name="meal" value="snack">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-9-5-12 4-6 12 2 3 4 0 6 0s4 3 6 0C24 12 21 3 12 8Zm0 0c0-4 1-6 5-6-1 3-2 4-5 4Z"/></svg>
+                Перекус
+              </label>
+            </div>
+          </fieldset>
+
+          <dl class="nutrition" aria-label="Пищевая ценность порции">
+            <div><dt>Ккал</dt><dd id="calories">—</dd></div>
+            <div><dt>Белки, г</dt><dd id="protein">—</dd></div>
+            <div><dt>Жиры, г</dt><dd id="fat">—</dd></div>
+            <div><dt>Углев., г</dt><dd id="carbs">—</dd></div>
+          </dl>
+
+          <button type="submit" class="primary" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Добавить в дневник
+          </button>
+          <div class="notice" id="form-notice" role="status"></div>
+        </form>
+      </section>
+    </div>
+    <div id="diary"></div>
+    <p class="storage">Записи хранятся до перезапуска сервера.</p>
+  </main>
+
+  <dialog aria-labelledby="help-title">
+    <h2 id="help-title">Как вести дневник</h2>
+    <ol>
+      <li>Укажите дату и найдите продукт по названию.</li>
+      <li>Выберите продукт, введите вес в граммах и укажите приём пищи. Под формой появятся калории, белки, жиры и углеводы для этой порции.</li>
+      <li>Нажмите «Добавить в дневник», чтобы сохранить запись на сервере.</li>
+    </ol>
+    <p>При перезапуске сервера записи удаляются.</p>
+    <form method="dialog"><button class="primary">Понятно</button></form>
+  </dialog>
+</body>
+</html>

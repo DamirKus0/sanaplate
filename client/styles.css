@@ -1,0 +1,151 @@
+:root {
+  --green: #154e3f;
+  --mint: #e8f4eb;
+  --line: #dce3dc;
+  --muted: #596d65;
+  color: #192e27;
+  background: #f6f7f2;
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body, h1, h2, dl, dd, fieldset { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button, input[type=radio], input[type=date] { cursor: pointer; }
+button, fieldset, legend { background: none; padding: 0; border: 0; }
+button { color: var(--green); font-weight: 600; }
+:focus-visible { outline: 3px solid #42816b; outline-offset: 2px; }
+svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.container { width: min(1110px, 92%); margin: auto; }
+header { background: white; border-bottom: 1px solid var(--line); }
+.topbar, .heading, .row, .brand, .help, .date, .primary { display: flex; align-items: center; gap: 10px; }
+.topbar, .heading, .row { justify-content: space-between; }
+.topbar { min-height: 76px; }
+.brand { font-size: 24px; font-weight: 750; letter-spacing: -1px; color: var(--green); }
+.help, .date, .muted, .field, legend, .storage, .notice, #retry { font-size: 14px; }
+.help:hover, #retry:hover { text-decoration: underline; }
+.muted, .storage, .notice, .labels, .empty, dt { color: var(--muted); }
+.heading { margin: 38px 0 26px; flex-wrap: wrap; }
+h1 { font-size: clamp(29px, 4vw, 42px); line-height: 1.15; letter-spacing: -.045em; }
+h2 { font-size: 23px; letter-spacing: -.6px; }
+.date, .field, legend { font-weight: 600; }
+input:not([type=radio]) {
+  display: block;
+  background: white;
+  border: 1px solid #cdd8d0;
+  border-radius: 12px;
+  padding: 0 14px;
+  height: 46px;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+.workspace { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; }
+.panel, dialog {
+  min-width: 0;
+  padding: 26px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 4px 12px #243e2904;
+}
+.search, .weight { display: block; position: relative; }
+#food-count:not(:empty) {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--green);
+  background: var(--mint);
+}
+.search { margin-top: 18px; }
+.search svg, .weight span { position: absolute; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search svg { left: 15px; }
+.search input[type=search] { width: 100%; padding-left: 46px; }
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(4, 12%);
+  padding: 0 12px;
+  align-items: center;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.columns :first-child { text-align: left; }
+.labels { font-size: 13px; height: 46px; }
+#foods { max-height: 336px; overflow-y: auto; scrollbar-width: thin; }
+.food { min-height: 56px; border-top: 1px solid #edf0eb; cursor: pointer; font-size: 15px; }
+.food:hover { background: #f6f8f5; }
+.food:has(:checked) { background: var(--mint); border-radius: 12px; color: var(--green); }
+.food-name { display: flex; align-items: center; gap: 10px; padding-block: 8px; font-weight: 550; overflow-wrap: anywhere; }
+.food input { width: 17px; height: 17px; flex: none; margin: 0; accent-color: var(--green); }
+.notice:not(:empty) { margin-top: 14px; }
+.notice.error { color: #a33322; }
+#retry { margin-top: 12px; text-decoration: underline; }
+.selection { margin: 12px 0 22px; font-size: 19px; font-weight: 600; overflow-wrap: anywhere; }
+.selection.empty { font-size: 16px; font-weight: 400; line-height: 28px; }
+.weight { margin-top: 8px; }
+.weight input[type=number] { width: 100%; padding-right: 36px; }
+.weight span { right: 16px; }
+fieldset { min-width: 0; margin: 20px 0 22px; }
+.meals, .nutrition { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+.meals { margin-top: 8px; gap: 7px; }
+.meals label {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 11px 0;
+  font-size: 13px;
+  color: #44584e;
+  cursor: pointer;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.meals input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.meals label:hover { border-color: var(--green); }
+.meals label:has(:checked) { background: var(--mint); border-color: var(--green); color: var(--green); font-weight: 600; }
+.meals label:has(:focus-visible) { outline: 3px solid #42816b; outline-offset: 2px; }
+.nutrition { background: #f7f7ef; border-radius: 14px; padding: 15px 0; }
+.nutrition div + div { border-left: 1px solid #dfdfd3; }
+dt { font-size: 13px; }
+dd { font-size: 22px; font-weight: 650; overflow-wrap: anywhere; }
+.primary {
+  width: 100%;
+  background: var(--green);
+  color: white;
+  justify-content: center;
+  margin-top: 22px;
+  min-height: 50px;
+  border-radius: 13px;
+}
+.primary:hover { background: #0c382d; }
+.primary:disabled { cursor: default; background: #dfe8e2; color: #52665b; }
+.storage { margin: 20px 0 36px; text-align: center; }
+dialog { width: min(440px, 92%); color: inherit; }
+dialog::backdrop { background: #09251d66; }
+ol { padding-left: 20px; }
+li + li { margin-top: 10px; }
+
+@media (max-width: 880px) {
+  .workspace { grid-template-columns: 1fr; }
+  #foods { max-height: 224px; }
+  .container { max-width: 660px; }
+}
+@media (max-width: 540px) {
+  .topbar { min-height: 64px; }
+  .brand { font-size: 20px; gap: 6px; }
+  .brand img { width: 32px; height: 32px; }
+  .help { font-size: 12px; gap: 4px; }
+  .heading { margin: 24px 0 18px; gap: 16px; }
+  .date { width: 100%; justify-content: space-between; }
+  .workspace { gap: 14px; }
+  .panel { padding: 16px; border-radius: 17px; }
+  h2 { font-size: 21px; }
+  .muted { font-size: 12px; }
+  .columns { padding: 0 4px; grid-template-columns: minmax(0, 1fr) repeat(4, 13%); }
+  .food { font-size: 13px; }
+  .food-name { gap: 6px; }
+  .food input { width: 14px; height: 14px; }
+  .meals { gap: 4px; }
+  .meals label, .labels, dt { font-size: 12px; }
+  dd { font-size: 18px; }
+}
