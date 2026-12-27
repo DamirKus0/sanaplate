@@ -1,5 +1,6 @@
 import { nutrients, openPicker, request } from './search.js';
 import { renderPlate } from './plate.js';
+import { editEntry, deleteEntry } from './diary-actions.js';
 
 const date = document.querySelector('#diary-date');
 const dayStatus = document.querySelector('#day-status');
@@ -151,18 +152,43 @@ function mealCard(meal, items) {
     const amount = document.createElement('span');
     amount.textContent = item.grams.toLocaleString('ru-RU') + ' г';
     row.append(item.foodName, amount);
-    if (demoFoods) {
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.className = 'remove-item';
-      remove.textContent = '×';
-      remove.setAttribute('aria-label', 'Убрать ' + item.foodName);
-      remove.addEventListener('click', () => {
-        setPreview(entries.filter(other => other !== item));
+    const actions = document.createElement('span');
+    actions.className = 'entry-buttons';
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.textContent = 'Изменить';
+    edit.addEventListener('click', () => {
+      const savePreview = demoFoods ? body => {
+        const food = demoFoods.find(product => product.id === body.foodId);
+        const updated = makePortion(body, food);
+        const rest = entries.filter(other => other !== item);
+        if (body.date === date.value) setPreview([...rest, updated]);
+        else {
+          const destination = demoDays.get(body.date) ?? [];
+          demoDays.set(body.date, [...destination, updated]);
+          setPreview(rest);
+        }
+      } : undefined;
+      editEntry(item, savePreview);
+    });
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Удалить';
+    remove.addEventListener('click', async () => {
+      if (!confirm('Удалить запись «' + item.foodName + '»?')) return;
+      remove.disabled = true;
+      try {
+        await deleteEntry(item, demoFoods ? () => setPreview(entries.filter(other => other !== item)) : undefined);
+        if (!demoFoods) await loadDay();
         if (items.length > 1) expandMeal(meal);
-      });
-      row.append(remove);
-    }
+      } catch (error) {
+        dayStatus.textContent = error.message;
+      } finally {
+        remove.disabled = false;
+      }
+    });
+    actions.append(edit, remove);
+    row.append(actions);
     list.append(row);
   }
   button.setAttribute('aria-expanded', 'false');
@@ -258,5 +284,6 @@ for (const arrow of document.querySelectorAll('[data-step]')) {
 }
 date.addEventListener('change', loadDay);
 document.addEventListener('entry-created', loadDay);
+document.addEventListener('diary-changed', loadDay);
 date.value = loadSetting('sanaplate.date') || today();
 loadDay();
