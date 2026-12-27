@@ -1,0 +1,174 @@
+.day-layout { margin-top: 26px; }
+.plate-area { width: min(100%, 480px); justify-self: center; container-type: inline-size; }
+#plate {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #939398, #4b4b50 30%, #252529 65%, #56565b);
+  box-shadow: 0 14px 28px #0005, inset 0 1px 2px #ffffff54, inset 0 -3px 3px #0006;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+}
+#plate::before {
+  content: '';
+  position: absolute;
+  inset: 1.3%;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #56565b, #323236 55%, #434348);
+  box-shadow: inset 0 2px 3px #11111399, 0 1px 1px #ffffff35;
+}
+#plate.complete { box-shadow: 0 0 0 2px #a5d596, 0 0 30px #a5d59626; }
+.plate-wheel {
+  --angle: 0deg;
+  position: absolute;
+  inset: 4.8%;
+  border-radius: 50%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 0.85cqi;
+  background: #131316;
+  transform: rotate(var(--angle));
+  box-shadow: 0 2px 2px #ffffff54, 0 -2px 4px #171719ab;
+}
+.sector {
+  min-width: 0;
+  position: relative;
+  background: radial-gradient(circle at var(--x) var(--y), #333338 0%, #27272b 85%, #1e1e21);
+  box-shadow: inset 0 0 2.4cqi #0004;
+  transition: background-color .2s, filter .2s;
+  color: #f9f8f6;
+}
+.sector:nth-child(1) { --x: 100%; --y: 100%; border-radius: 100% 2% 2% 2%; }
+.sector:nth-child(2) { --x: 0%; --y: 100%; border-radius: 2% 100% 2% 2%; }
+.sector:nth-child(3) { --x: 100%; --y: 0%; border-radius: 2% 2% 2% 100%; }
+.sector:nth-child(4) { --x: 0%; --y: 0%; border-radius: 2% 2% 100% 2%; }
+@media (hover: hover) {
+  #plate:not(.dragging) .sector:hover { filter: brightness(1.16); }
+  .sector:hover .sector-plus { background: var(--accent); color: var(--bg); }
+}
+#plate.dragging, #plate.dragging * { cursor: grabbing; }
+.sector-content {
+  position: absolute;
+  top: calc(40% + var(--y) * .2);
+  left: calc(40% + var(--x) * .2);
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--angle)));
+  display: grid;
+  justify-items: center;
+  width: 76%;
+  line-height: 1.25;
+}
+.sector-content strong { font-size: 4.25cqi; letter-spacing: -.03em; }
+.sector-count { font-size: 3.2cqi; font-weight: 550; color: #bfbfc6; margin-top: .5cqi; }
+.sector-plus, #turn {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  line-height: 1;
+}
+.sector-plus {
+  width: 10cqi;
+  height: 10cqi;
+  font-size: 7cqi;
+  font-weight: 500;
+  background: #f3f3f5;
+  color: #222;
+  margin-bottom: 2cqi;
+  transition: background-color .18s;
+}
+#turn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(40px, 11cqi);
+  aspect-ratio: 1;
+  background: #171719;
+  border: 1px solid #505055;
+  box-shadow: 0 2px 6px #0006;
+  color: #ccc;
+}
+#turn svg { width: 50%; height: 50%; }
+#turn:hover { color: var(--accent); }
+#plate-tip { text-align: center; font-size: 13px; margin-top: 16px; }
+.food-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 16cqi;
+  margin-bottom: 1cqi;
+}
+.food-art {
+  width: 18cqi;
+  height: 18cqi;
+  flex: none;
+  position: relative;
+  filter: drop-shadow(0 1cqi .65cqi #0004);
+  animation: appear .32s ease-out;
+}
+.food-art svg { display: block; width: 100%; height: 100%; stroke: none; transform: scale(var(--size)); pointer-events: none; }
+.food-art + .food-art { margin-left: -3.6cqi; }
+.food-group:has(:nth-child(3)) .food-art { width: 14cqi; height: 14cqi; }
+.food-group:has(:nth-child(3)) .food-art:nth-child(2) { top: -2.4cqi; }
+.food-art:hover { z-index: 1; }
+@keyframes appear { from { opacity: 0; transform: translateY(8px) scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .food-art { animation: none; } }
+
+#demo-tag {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  color: #ffab8f;
+  background: #ff805818;
+  border-radius: 9px;
+  padding: 3px 9px;
+  margin-left: 4px;
+}
+#demo-tools { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px; font-size: 13px; color: var(--muted); text-align: center; }
+#reset-demo { color: var(--text); min-height: 36px; }
+#reset-demo:hover { color: var(--accent); }
+#day-status:empty { display: none; }
+.meal-details li { align-items: center; }
+.meal-details li span { margin-left: auto; }
+.remove-item { width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--line); font-size: 21px; line-height: 1; }
+.remove-item:hover { color: var(--accent); }
+@media (min-width: 841px) {
+  .container { width: min(960px, 92%); }
+  .topbar { padding: 14px 0; }
+  .heading { margin: 14px 0; padding-inline: 1%; }
+  #summary, .day-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4cqi; }
+  .energy, .macros { border-radius: 34px; font-size: 19px; }
+  .energy { padding: 16px 12%; }
+  .gauge { width: 68%; }
+  #remaining { font-size: 5cqi; }
+  #remaining.compact { font-size: 4cqi; }
+  .energy-labels { margin-top: 8px; font-size: 18px; }
+  .balance svg { width: 25px; height: 25px; }
+  .macros { padding: 24px 30px; }
+  .track { margin-top: 10px; height: 6px; }
+  .track div { height: 10px; }
+  .day-layout { align-items: start; margin-top: 30px; }
+  #diary { container-type: inline-size; min-width: 0; margin: 0; gap: 14px; }
+  .meal { min-width: 0; }
+  .meal-button { min-height: 16cqi; padding-inline: 5cqi; }
+  .meal-button strong { font-size: 20px; }
+  .meal-button .row svg { width: 26px; height: 26px; }
+  .meal-icon { width: 5.5cqi; height: 5.5cqi; margin-top: 5.1cqi; }
+  .meal:not(:last-child)::before { top: 13cqi; bottom: -5.5cqi; }
+  .filled .meal-button { padding-block: 3.6cqi; }
+  .meal-name, .meal-totals { font-size: 16px; }
+  .meal-totals svg { width: 19px; height: 19px; }
+  .meal-details { font-size: 15px; }
+}
+@media (max-width: 840px) {
+  .day-layout { display: grid; gap: 24px; margin-top: 20px; }
+  #diary { min-width: 0; margin-top: 0; }
+  .plate-area { width: min(96%, 460px); }
+}

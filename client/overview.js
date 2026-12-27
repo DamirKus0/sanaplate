@@ -1,4 +1,5 @@
 import { nutrients, openPicker, request } from './search.js';
+import { renderPlate } from './plate.js';
 
 const date = document.querySelector('#diary-date');
 const dayStatus = document.querySelector('#day-status');
@@ -11,6 +12,37 @@ const mealNames = { breakfast: 'Завтрак', lunch: 'Обед', snack: 'Пе
 const number = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 let entries = [];
 let dayRequest;
+let demoFoods;
+const demoDays = new Map();
+const resetDemo = document.querySelector('#reset-demo');
+
+function makePortion(entry, food) {
+  const portion = { ...entry, foodName: food.name };
+  for (const key of nutrients) portion[key] = food[key] * entry.grams / 100;
+  return portion;
+}
+
+function example(day) {
+  return [
+    ['breakfast', 100, 100], ['breakfast', 2, 80], ['breakfast', 20, 50],
+    ['lunch', 1, 180], ['lunch', 5, 150],
+    ['snack', 11, 140], ['snack', 3, 100],
+  ].map(([meal, foodId, grams]) =>
+    makePortion({ meal, foodId, grams, date: day }, demoFoods.find(food => food.id === foodId)));
+}
+
+function setPreview(items) {
+  entries = items;
+  demoDays.set(date.value, items);
+  resetDemo.textContent = items.length ? 'Очистить день' : 'Загрузить пример';
+  renderDay();
+}
+
+resetDemo.addEventListener('click', () => setPreview(entries.length ? [] : example(date.value)));
+
+function addProduct(meal) {
+  openPicker(meal, demoFoods && ((entry, food) => setPreview([...entries, makePortion(entry, food)])));
+}
 
 for (const button of document.querySelectorAll('.close')) {
   button.addEventListener('click', () => button.closest('dialog').close());
@@ -94,13 +126,14 @@ function renderSummary() {
 
 function mealCard(meal, items) {
   const card = document.querySelector('#meal-template').content.cloneNode(true);
+  card.querySelector('.meal').id = 'card-' + meal;
   const button = card.querySelector('.meal-button');
   const name = mealNames[meal];
   card.querySelector('.meal-icon use').setAttribute('href', '#' + meal);
   button.querySelector('strong').textContent = name;
   if (!items.length) {
     button.setAttribute('aria-label', 'Добавить продукт: ' + name);
-    button.addEventListener('click', () => openPicker(meal));
+    button.addEventListener('click', () => addProduct(meal));
     return card;
   }
 
@@ -118,6 +151,18 @@ function mealCard(meal, items) {
     const amount = document.createElement('span');
     amount.textContent = item.grams.toLocaleString('ru-RU') + ' г';
     row.append(item.foodName, amount);
+    if (demoFoods) {
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove-item';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', 'Убрать ' + item.foodName);
+      remove.addEventListener('click', () => {
+        setPreview(entries.filter(other => other !== item));
+        if (items.length > 1) expandMeal(meal);
+      });
+      row.append(remove);
+    }
     list.append(row);
   }
   button.setAttribute('aria-expanded', 'false');
@@ -125,12 +170,21 @@ function mealCard(meal, items) {
     details.hidden = !details.hidden;
     button.setAttribute('aria-expanded', String(!details.hidden));
   });
-  details.querySelector('button').addEventListener('click', () => openPicker(meal));
+  details.querySelector('.add-more').addEventListener('click', () => addProduct(meal));
   return card;
+}
+
+function expandMeal(meal) {
+  const card = document.querySelector('#card-' + meal);
+  const button = card.querySelector('.meal-button');
+  if (button.getAttribute('aria-expanded') === 'false') button.click();
+  button.focus({ preventScroll: true });
+  card.scrollIntoView({ block: 'nearest' });
 }
 
 function renderDay() {
   renderSummary();
+  renderPlate(entries, mealNames, addProduct, expandMeal);
   const filled = [];
   const empty = [];
   for (const meal of Object.keys(mealNames)) {
@@ -159,6 +213,10 @@ async function loadDay() {
   document.querySelector('#date-label').textContent = (day === today() ? 'Сегодня, ' : '') + label;
   dayStatus.textContent = '';
   saveSetting('sanaplate.date', day);
+  if (demoFoods) {
+    setPreview(demoDays.get(day) ?? []);
+    return;
+  }
   entries = [];
   renderDay();
   try {
@@ -174,6 +232,20 @@ async function loadDay() {
     renderDay();
   } catch (error) {
     if (controller.signal.aborted) return;
+    // Демо включается только при отсутствии маршрута дневника.
+    if (error.missingRoute) {
+      try {
+        const products = await request('/api/foods', { signal: controller.signal });
+        if (controller.signal.aborted) return;
+        demoFoods = products;
+        document.querySelector('#demo-tag').hidden = false;
+        document.querySelector('#demo-tools').hidden = false;
+        setPreview(example(day));
+        return;
+      } catch {
+        if (controller.signal.aborted) return;
+      }
+    }
     dayStatus.textContent = 'Дневник недоступен. Поиск и расчёт порций работают.';
   }
 }

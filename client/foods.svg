@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="egg" viewBox="0 0 100 100">
+    <path fill="#e9d6b2" d="M9 56C8 35 28 12 50 12s21 14 34 23c24 17 2 55-28 55S10 77 9 56Z"/>
+    <path fill="#fff9e8" d="M8 53c0-14 11-18 20-30C42 4 64 7 75 25c8 12 22 13 18 32S73 86 54 86 8 76 8 53Z"/>
+    <circle fill="#ff9c25" cx="49" cy="48" r="22"/>
+    <circle fill="#ffc444" cx="47" cy="45" r="19"/>
+    <path d="M35 44q2-9 11-11" stroke="#fff09d" stroke-linecap="round" stroke-width="5"/>
+  </symbol>
+  <symbol id="avocado" viewBox="0 0 100 100">
+    <g transform="rotate(28 50 50)">
+      <path fill="#407952" d="M50 3c17 0 21 19 30 41C94 78 74 97 50 97S6 78 20 44C29 22 33 3 50 3Z"/>
+      <path fill="#a3cf5b" d="M50 7c13 0 19 22 26 39 10 26-5 44-26 44S14 72 24 46C31 29 37 7 50 7Z"/>
+      <path fill="#e6ed92" d="M50 22c8 0 11 18 19 31 7 12 1 30-19 30S24 65 31 53c8-13 11-31 19-31Z"/>
+      <circle cx="50" cy="62" r="16" fill="#9f5434"/>
+      <circle cx="47" cy="59" r="12" fill="#bf7241"/>
+    </g>
+  </symbol>
+  <symbol id="bread" viewBox="0 0 100 100">
+    <g transform="rotate(-15 50 50)">
+      <path fill="#c97237" d="M16 46C-11 15 33 3 65 10c28 5 36 25 19 36v36q0 9-9 9H25q-9 0-9-9Z"/>
+      <path fill="#f8c579" d="M23 42C5 26 24 16 50 16s45 10 27 26v39H23Z"/>
+      <path fill="#ffe0a4" d="M30 39q-8-16 20-16t20 16v34H30Z"/>
+      <path d="M40 39h2m12 22h3m-17-4h1m19-17h2" stroke="#e4ad62" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="chicken" viewBox="0 0 100 100">
+    <path fill="#fff0cf" d="m42 50-22 21C8 67 2 83 14 87c4 13 20 5 15-6l22-20Z"/>
+    <path fill="#c0602c" d="M25 64c-8-9 5-17 8-31C41-2 84 5 92 31c7 24-10 37-32 39-13 1-19 15-29 3Z"/>
+    <path fill="#f09241" d="M27 57c0-7 5-12 9-27C44 6 77 4 86 28c6 15-7 30-27 32-16 2-23 15-32-3Z"/>
+    <path d="M48 32q4-9 14-10" stroke="#ffcb7e" stroke-width="7" stroke-linecap="round"/>
+    <path d="m59 43 3-3m7 6 3-4m-22 8 2-2" stroke="#bd5f30" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="rice" viewBox="0 0 100 100">
+    <path fill="#fff8e6" d="M9 51q-3-13 9-19-1-9 12-11 5-9 16-6 9-8 18 2 12-2 16 11 15 4 12 23Z"/>
+    <path d="m22 39 3-3m9-7 3-1m6 12 3-3m8-12 4 1m5 11 4 1m9-3 3 3" stroke="#dbceba" stroke-width="4.5" stroke-linecap="round"/>
+    <path fill="#699ba4" d="M4 46h92Q92 76 66 82v6H34v-6Q8 76 4 46Z"/>
+    <path fill="#9cd4d2" d="M4 46h83C77 90 16 90 4 46Z"/>
+    <path d="M9 53h81" stroke="#42787f" stroke-width="4"/>
+  </symbol>
+  <symbol id="apple" viewBox="0 0 100 100">
+    <path d="M50 35q2-16-9-24" stroke="#be8852" stroke-width="6" stroke-linecap="round"/>
+    <path fill="#9cca63" d="M51 23Q51 4 77 6 73 25 51 23Z"/>
+    <path fill="#d84645" d="M50 31c39-21 56 16 30 53-10 15-21 5-30 5s-20 10-30-5C-6 47 11 10 50 31Z"/>
+    <path fill="#ff6653" d="M50 31c28-13 28 16 13 39S19 91 12 62C5 35 25 17 50 31Z"/>
+    <path d="M24 53q0-10 7-13" stroke="#ffb68d" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="banana" viewBox="0 0 100 100">
+    <path fill="#eca634" d="M66 13 77 8l4 14C111 69 61 107 9 79L6 72C51 68 73 48 66 13Z"/>
+    <path fill="#ffdb54" d="M66 13 77 8l4 14q6 51-67 57l-8-7Q75 58 66 13Z"/>
+    <path d="M41 64q21-10 29-32" stroke="#fff297" stroke-linecap="round" stroke-width="5"/>
+    <path d="m65 14-2-7 13-4 2 7M6 71l5 1 2 8-6-1" fill="#97603b"/>
+  </symbol>
+  <symbol id="fish" viewBox="0 0 100 100">
+    <g transform="rotate(-19 50 50)">
+      <path fill="#ff845f" d="M27 40Q62 12 94 50 62 88 27 60L7 74V26Z"/>
+      <path fill="#ffd1a5" d="M67 30q-14 15 0 40-22-15-6-41Z"/>
+      <path d="m40 44 5 6-5 6m9-16 5 6" stroke="#ffb888" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="77" cy="47" r="4" fill="#352632"/>
+    </g>
+  </symbol>
+  <symbol id="broccoli" viewBox="0 0 100 100">
+    <path d="m23 47 19 21-3 24h23l-4-25 19-20-9-8-15 15V26H42v28L31 39Z" fill="#a1d185"/>
+    <g fill="#529758"><circle cx="25" cy="38" r="19"/><circle cx="75" cy="38" r="19"/><circle cx="50" cy="30" r="26"/></g>
+    <g fill="#7bc167"><circle cx="23" cy="33" r="14"/><circle cx="72" cy="32" r="15"/><circle cx="47" cy="24" r="20"/></g>
+  </symbol>
+  <symbol id="bowl" viewBox="0 0 100 100">
+    <path fill="#82b76d" d="M44 48Q8 48 14 19 41 17 44 48Zm7-7Q40 9 72 8q7 24-21 33Z"/>
+    <circle cx="42" cy="41" r="14" fill="#ff7355"/><circle cx="72" cy="38" r="16" fill="#ffc54e"/>
+    <path d="M5 46h90Q90 87 50 87T5 46Z" fill="#b7a1dc"/>
+    <path d="M6 46h73Q76 77 42 77T6 46Z" fill="#e1d5ed"/>
+  </symbol>
+</svg>

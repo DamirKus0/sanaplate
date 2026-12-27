@@ -15,9 +15,12 @@ const format = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 let selectedFood = null;
 let searchRequest;
 let searchTimer;
+let previewAdd;
 
-export function openPicker(meal) {
+export function openPicker(meal, onPreviewAdd) {
   if (form.hasAttribute('aria-busy')) return;
+  previewAdd = onPreviewAdd;
+  submit.textContent = previewAdd ? 'Добавить на демотарелку' : 'Добавить в дневник';
   clearTimeout(searchTimer);
   searchRequest?.abort();
   search.value = '';
@@ -53,7 +56,9 @@ export async function request(url, options) {
   const data = await response.json().catch(() => null);
   if (!response.ok) {
     if (response.status === 404 && data?.message === 'Route not found') {
-      throw new Error('Сервер пока не поддерживает этот запрос.');
+      const error = new Error('Сервер пока не поддерживает этот запрос.');
+      error.missingRoute = true;
+      throw error;
     }
     throw new Error(data?.message || 'Ошибка сервера. Повторите попытку.');
   }
@@ -143,6 +148,12 @@ form.addEventListener('submit', async (event) => {
     date: form.elements.date.value,
     meal: form.elements.meal.value,
   };
+
+  if (previewAdd) {
+    previewAdd(entry, selectedFood);
+    picker.close();
+    return;
+  }
 
   form.setAttribute('aria-busy', 'true');
   submit.disabled = true;
