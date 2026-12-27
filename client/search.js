@@ -8,22 +8,40 @@ const selection = document.querySelector('#selection');
 const grams = document.querySelector('#grams');
 const submit = form.querySelector('button');
 const formNotice = document.querySelector('#form-notice');
-const help = document.querySelector('dialog');
+const picker = document.querySelector('#picker');
 
-const nutrients = ['calories', 'protein', 'fat', 'carbs'];
+export const nutrients = ['calories', 'protein', 'fat', 'carbs'];
 const format = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 let selectedFood = null;
 let searchRequest;
 let searchTimer;
 
-document.querySelector('#open-help').addEventListener('click', () => help.showModal());
+export function openPicker(meal) {
+  if (form.hasAttribute('aria-busy')) return;
+  clearTimeout(searchTimer);
+  searchRequest?.abort();
+  search.value = '';
+  selectedFood = null;
+  selection.textContent = 'Выберите продукт из списка';
+  selection.classList.add('empty');
+  grams.value = 100;
+  form.elements.meal.value = meal;
+  submit.disabled = true;
+  foods.replaceChildren();
+  foodCount.textContent = '';
+  showNotice(formNotice, '');
+  updatePortion();
+  picker.showModal();
+  picker.scrollTop = 0;
+  loadFoods();
+}
 
 function showNotice(element, message, error = false) {
   element.textContent = message;
   element.classList.toggle('error', error);
 }
 
-async function request(url, options) {
+export async function request(url, options) {
   let response;
   try {
     response = await fetch(url, options);
@@ -34,6 +52,9 @@ async function request(url, options) {
 
   const data = await response.json().catch(() => null);
   if (!response.ok) {
+    if (response.status === 404 && data?.message === 'Route not found') {
+      throw new Error('Сервер пока не поддерживает этот запрос.');
+    }
     throw new Error(data?.message || 'Ошибка сервера. Повторите попытку.');
   }
   if (data === null) throw new Error('Сервер вернул некорректный ответ.');
@@ -132,7 +153,7 @@ form.addEventListener('submit', async (event) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(entry),
     });
-    showNotice(formNotice, 'Запись добавлена в дневник.');
+    picker.close();
     document.dispatchEvent(new CustomEvent('entry-created', { detail: saved }));
   } catch (error) {
     showNotice(formNotice, error.message, true);
@@ -141,5 +162,3 @@ form.addEventListener('submit', async (event) => {
     submit.disabled = false;
   }
 });
-
-loadFoods();
