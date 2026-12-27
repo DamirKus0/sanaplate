@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101012">
   <title>SanaPlate — Дневник питания</title>
-  <link rel="icon" type="image/x-icon" sizes="64x64" href="./favicon.ico">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="./logo.svg?v=2">
+  <link rel="icon" type="image/png" sizes="64x64" href="/sanaplate-icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./logo.png?v=2">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./plate.css">
@@ -189,6 +188,10 @@
       <h2 id="goals-title">Цели на день</h2>
       <button class="close" aria-label="Закрыть"><svg><use href="#plus"/></svg></button>
     </div>
+    <div class="goal-mode" role="group" aria-label="Способ настройки целей">
+      <button type="button" aria-pressed="true" aria-controls="goal-form">Вручную</button>
+      <button type="button" aria-pressed="false" aria-controls="estimate-form">По весу</button>
+    </div>
     <form id="goal-form">
       <label>Калории, ккал<input type="number" name="calories" required min="1" max="99999" inputmode="numeric" value="2620"></label>
       <label>Белки, г<input type="number" name="protein" required min="1" max="9999" inputmode="numeric" value="144"></label>
@@ -196,12 +199,53 @@
       <label>Углеводы, г<input type="number" name="carbs" required min="1" max="9999" inputmode="numeric" value="335"></label>
       <button type="submit" class="primary">Сохранить</button>
     </form>
+    <form id="estimate-form" autocomplete="off" hidden>
+      <p class="muted">Оценка на день для поддержания веса. В 14–18 лет расчёт учитывает рост организма.</p>
+      <div class="measurements">
+        <label>Вес, кг<input name="weight" inputmode="decimal" placeholder="70,5" required></label>
+        <label>Рост, см<input name="height" inputmode="decimal" placeholder="175" required></label>
+        <label>Возраст, лет<input name="age" type="number" min="14" max="120" inputmode="numeric" placeholder="25" required></label>
+      </div>
+      <div class="profile">
+        <label>Пол
+          <select name="sex" required>
+            <option value="">Выберите</option>
+            <option value="female">Женский</option>
+            <option value="male">Мужской</option>
+          </select>
+        </label>
+        <label>Активность
+          <select name="activity" aria-describedby="activity-hint" required>
+            <option value="">Выберите</option>
+            <option value="inactive">Минимальная</option>
+            <option value="low">Низкая</option>
+            <option value="active">Высокая</option>
+            <option value="veryActive">Очень высокая</option>
+          </select>
+        </label>
+      </div>
+      <p id="activity-hint" class="muted">Ориентируйтесь на обычный день, включая ходьбу и тренировки.</p>
+      <div id="estimate-error" class="notice error" role="alert"></div>
+      <dl class="nutrition" aria-label="Расчёт на день" aria-live="polite">
+        <div><dt>Ккал</dt><dd data-result="calories">—</dd></div>
+        <div><dt>Белки, г</dt><dd data-result="protein">—</dd></div>
+        <div><dt>Жиры, г</dt><dd data-result="fat">—</dd></div>
+        <div><dt>Углев., г</dt><dd data-result="carbs">—</dd></div>
+      </dl>
+      <details>
+        <summary>Как считается КБЖУ</summary>
+        <p>Калории рассчитываются по <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html" target="_blank" rel="noopener noreferrer">формулам EER Health Canada</a>. Для беременности и грудного вскармливания нужны отдельные формулы.</p>
+        <p>В приложении выбрано одно из <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html" target="_blank" rel="noopener noreferrer">допустимых соотношений</a>. Белки дают 20% энергии, жиры 30%, углеводы 50%. Для перевода в граммы используем 4, 9 и 4 ккал/г соответственно.</p>
+        <p>Сохраняются только цели. Вес и другие параметры остаются в форме до обновления страницы.</p>
+      </details>
+      <button type="submit" class="primary" disabled>Применить расчёт</button>
+    </form>
   </dialog>
 
   <dialog id="help" aria-labelledby="help-title">
     <h2 id="help-title">Как вести дневник</h2>
     <ol>
-      <li>Выберите дату. В разделе «Цели» можно задать свои значения КБЖУ.</li>
+      <li>Выберите дату. В разделе «Цели» можно задать КБЖУ вручную или рассчитать по весу и другим параметрам.</li>
       <li>Поверните тарелку пальцем, мышью или кнопкой в центре. Нажмите на сектор, чтобы добавить продукт или посмотреть состав.</li>
       <li>Нажмите плюс у приёма пищи, выберите продукт и укажите вес в граммах.</li>
       <li>Проверьте расчёт порции и нажмите «Добавить в дневник».</li>
